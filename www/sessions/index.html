@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Cookie Testing - WebServ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍪 Session Cookie Testing</h1>
+            <p>Test the session management functionality of your WebServ implementation</p>
+            <nav>
+                <a href="/">← Back to Main</a>
+                <a href="/cookies/">Cookie Demo</a>
+                <a href="/demo">Demo Section</a>
+            </nav>
+        </header>
+
+        <div class="demo-grid">
+            <!-- Session Creation Section -->
+            <div class="demo-card">
+                <h2>🔐 Create Session</h2>
+                <p>Start a new server-side session with automatic cookie management.</p>
+                
+                <form id="createSessionForm" class="session-form">
+                    <div class="form-group">
+                        <label for="sessionData">Initial Session Data (JSON):</label>
+                        <textarea id="sessionData" rows="4" placeholder='{"username": "test_user", "role": "admin"}'>{"username": "test_user", "role": "admin"}</textarea>
+                    </div>
+                    
+                    <button type="submit">Create Session</button>
+                </form>
+                
+                <div id="createSessionResult" class="result"></div>
+            </div>
+
+            <!-- Session Info Section -->
+            <div class="demo-card">
+                <h2>📊 Session Information</h2>
+                <p>View current session details and stored data.</p>
+                
+                <div class="session-info">
+                    <div class="info-row">
+                        <strong>Session ID:</strong>
+                        <span id="currentSessionId">No active session</span>
+                        <button onclick="copySessionId()" class="btn-small">📋 Copy</button>
+                    </div>
+                    
+                    <div class="info-row">
+                        <strong>Session Status:</strong>
+                        <span id="sessionStatus" class="status">Inactive</span>
+                    </div>
+                    
+                    <div class="info-row">
+                        <strong>Created:</strong>
+                        <span id="sessionCreated">-</span>
+                    </div>
+                    
+                    <div class="info-row">
+                        <strong>Last Accessed:</strong>
+                        <span id="sessionLastAccessed">-</span>
+                    </div>
+                </div>
+                
+                <div class="session-actions">
+                    <button onclick="refreshSessionInfo()" class="btn">🔄 Refresh Info</button>
+                    <button onclick="destroySession()" class="btn btn-danger">🗑️ Destroy Session</button>
+                </div>
+            </div>
+
+            <!-- Session Data Management -->
+            <div class="demo-card">
+                <h2>📝 Session Data Management</h2>
+                <p>Read, write, and manage session data on the server.</p>
+                
+                <div class="data-operations">
+                    <div class="operation-group">
+                        <h4>Set Data</h4>
+                        <form id="setDataForm" class="inline-form">
+                            <input type="text" id="dataKey" placeholder="key" required>
+                            <input type="text" id="dataValue" placeholder="value" required>
+                            <button type="submit">Set</button>
+                        </form>
+                    </div>
+                    
+                    <div class="operation-group">
+                        <h4>Get Data</h4>
+                        <form id="getDataForm" class="inline-form">
+                            <input type="text" id="getDataKey" placeholder="key" required>
+                            <button type="submit">Get</button>
+                        </form>
+                    </div>
+                    
+                    <div class="operation-group">
+                        <h4>List All Data</h4>
+                        <button onclick="getAllSessionData()">📋 Show All Data</button>
+                    </div>
+                </div>
+                
+                <div id="sessionDataResult" class="result"></div>
+            </div>
+
+            <!-- Session Testing Suite -->
+            <div class="demo-card full-width">
+                <h2>🧪 Session Testing Suite</h2>
+                <p>Comprehensive testing of session functionality and edge cases.</p>
+                
+                <div class="test-suite">
+                    <div class="test-row">
+                        <span class="test-name">Session Cookie Persistence</span>
+                        <button onclick="testCookiePersistence()" class="btn-test">Run Test</button>
+                        <span id="test-persistence" class="test-status">Not Run</span>
+                    </div>
+                    
+                    <div class="test-row">
+                        <span class="test-name">Session Expiration</span>
+                        <button onclick="testSessionExpiration()" class="btn-test">Run Test</button>
+                        <span id="test-expiration" class="test-status">Not Run</span>
+                    </div>
+                    
+                    <div class="test-row">
+                        <span class="test-name">Multiple Tab Support</span>
+                        <button onclick="testMultipleTab()" class="btn-test">Run Test</button>
+                        <span id="test-multitab" class="test-status">Not Run</span>
+                    </div>
+                    
+                                        
+                    <div class="test-row">
+                        <span class="test-name">Concurrent Access</span>
+                        <button onclick="testConcurrentAccess()" class="btn-test">Run Test</button>
+                        <span id="test-concurrent" class="test-status">Not Run</span>
+                    </div>
+                </div>
+                
+                <div class="test-results">
+                    <h4>Test Results</h4>
+                    <div id="testResults" class="test-output">
+                        No tests run yet. Click any test above to start.
+                    </div>
+                </div>
+                
+                <div class="test-controls">
+                    <button onclick="runAllTests()" class="btn btn-primary">🚀 Run All Tests</button>
+                    <button onclick="clearTestResults()" class="btn">🗑️ Clear Results</button>
+                </div>
+            </div>
+
+            <!-- Real-time Session Monitor -->
+            <div class="demo-card full-width">
+                <h2>📊 Real-time Session Monitor</h2>
+                <p>Monitor session activity and cookie changes in real-time.</p>
+                
+                <div class="monitor-controls">
+                    <button onclick="startSessionMonitoring()">▶️ Start Monitoring</button>
+                    <button onclick="stopSessionMonitoring()">⏹️ Stop Monitoring</button>
+                    <button onclick="clearSessionLog()">🗑️ Clear Log</button>
+                </div>
+                
+                <div id="sessionMonitor" class="session-monitor">
+                    <div class="monitor-header">
+                        <span>Timestamp</span>
+                        <span>Event</span>
+                        <span>Session ID</span>
+                        <span>Data</span>
+                        <span>Status</span>
+                    </div>
+                    <div id="sessionLog" class="session-log">
+                        <p class="no-data">No monitoring data yet. Start monitoring to see session activity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="server-info">
+                <h3>🖥️ Session Server Information</h3>
+                <div id="serverInfo">
+                    <p><strong>Server:</strong> WebServ/1.0</p>
+                    <p><strong>Host:</strong> <span id="currentHost">localhost:8080</span></p>
+                    <p><strong>Session Timeout:</strong> 30 minutes</p>
+                    <p><strong>Session Cookie:</strong> WEBSERV_SESSION_ID</p>
+                </div>
+            </div>
+            
+            <div class="test-summary">
+                <h3>📈 Test Summary</h3>
+                <div id="testSummary">
+                    <p><strong>Tests Run:</strong> <span id="testsRun">0</span></p>
+                    <p><strong>Passed:</strong> <span id="testsPassed">0</span></p>
+                    <p><strong>Failed:</strong> <span id="testsFailed">0</span></p>
+                    <p><strong>Success Rate:</strong> <span id="successRate">0%</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="session-test.js"></script>
+</body>
+</html>

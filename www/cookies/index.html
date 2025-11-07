@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Demo - WebServ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍪 Cookie Implementation Demo</h1>
+            <p>Test the cookie functionality of your WebServ implementation</p>
+            <nav>
+                <a href="/">← Back to Main</a>
+                <a href="/demo">Demo Section</a>
+            </nav>
+        </header>
+
+        <div class="demo-grid">
+            <!-- Cookie Setting Section -->
+            <div class="demo-card">
+                <h2>🔧 Set Cookies</h2>
+                <p>Create new cookies with custom names and values.</p>
+                
+                <form id="setCookieForm" class="cookie-form">
+                    <div class="form-group">
+                        <label for="cookieName">Cookie Name:</label>
+                        <input type="text" id="cookieName" value="test_cookie" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cookieValue">Cookie Value:</label>
+                        <input type="text" id="cookieValue" value="test_value" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cookieExpiry">Expiry (minutes):</label>
+                        <input type="number" id="cookieExpiry" value="30" min="0" max="1440">
+                        <small>0 = session cookie</small>
+                    </div>
+                    
+                    <button type="submit">Set Cookie</button>
+                </form>
+                
+                <div id="setCookieResult" class="result"></div>
+            </div>
+
+            <!-- Cookie Deletion Section -->
+            <div class="demo-card">
+                <h2>🗑️ Delete Cookies</h2>
+                <p>Remove cookies from your browser.</p>
+                
+                <form id="deleteCookieForm" class="cookie-form">
+                    <div class="form-group">
+                        <label for="deleteCookieName">Cookie Name to Delete:</label>
+                        <input type="text" id="deleteCookieName" placeholder="cookie_name" required>
+                    </div>
+                    
+                    <button type="submit">Delete Cookie</button>
+                </form>
+                
+                <div class="button-group">
+                    <button onclick="clearAllCookies()">Clear All Cookies</button>
+                </div>
+                
+                <div id="deleteCookieResult" class="result"></div>
+            </div>
+
+            <!-- Real-time Cookie Monitor -->
+            <div class="demo-card full-width">
+                <h2>📊 Real-time Cookie Monitor</h2>
+                <p>Monitor cookie changes in real-time as you interact with the server.</p>
+                
+                <div class="monitor-controls">
+                    <button onclick="startCookieMonitoring()">▶️ Start Monitoring</button>
+                    <button onclick="stopCookieMonitoring()">⏹️ Stop Monitoring</button>
+                    <button onclick="clearCookieLog()">🗑️ Clear Log</button>
+                </div>
+                
+                <div id="cookieMonitor" class="cookie-monitor">
+                    <div class="monitor-header">
+                        <span>Timestamp</span>
+                        <span>Action</span>
+                        <span>Cookie</span>
+                        <span>Value</span>
+                        <span>Status</span>
+                    </div>
+                    <div id="cookieLog" class="cookie-log">
+                        <p class="no-data">No monitoring data yet. Start monitoring to see cookie changes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="server-info">
+                <h3>🖥️ Server Information</h3>
+                <div id="serverInfo">
+                    <p><strong>Server:</strong> WebServ/1.0</p>
+                    <p><strong>Host:</strong> <span id="currentHost">localhost:8080</span></p>
+                    <p><strong>Cookie Support:</strong> ✅ Enabled</p>
+                </div>
+            </div>
+            
+            <div class="test-results">
+                <h3>📈 Test Summary</h3>
+                <div id="testSummary">
+                    <p><strong>Operations:</strong> <span id="testsRun">0</span></p>
+                    <p><strong>Successful:</strong> <span id="testsPassed">0</span></p>
+                    <p><strong>Failed:</strong> <span id="testsFailed">0</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="cookie-demo.js"></script>
+</body>
+</html>

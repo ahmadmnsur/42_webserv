@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Demo Notes - WebServ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .note {
+            background: #e8f4f8;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        h1 { color: #333; }
+        h2 { color: #666; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        code { 
+            background: #f8f9fa; 
+            padding: 2px 5px; 
+            border-radius: 3px; 
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍪 Cookie Demo Implementation Notes</h1>
+        
+        <div class="note success">
+            <h3>✅ What's Working</h3>
+            <ul>
+                <li><strong>Cookie Parsing:</strong> Server correctly parses incoming cookies from requests</li>
+                <li><strong>Cookie Setting:</strong> Server can set cookies with all standard attributes</li>
+                <li><strong>Multiple Cookies:</strong> Server supports setting multiple cookies per response</li>
+                <li><strong>Session Management:</strong> Basic session creation and management</li>
+                <li><strong>Security Features:</strong> HttpOnly and Secure flags are supported</li>
+                <li><strong>Cookie Deletion:</strong> Server can delete cookies by setting expiry dates</li>
+            </ul>
+        </div>
+
+        <h2>📋 Cookie Implementation Details</h2>
+        
+        <h3>Server-Side Implementation</h3>
+        <p>The WebServ cookie implementation includes:</p>
+        <ul>
+            <li><strong>HttpRequest:</strong> Parses Cookie headers and provides easy access methods</li>
+            <li><strong>HttpResponse:</strong> Sets multiple Set-Cookie headers correctly</li>
+            <li><strong>SessionManager:</strong> Manages user sessions with automatic cleanup</li>
+        </ul>
+
+        <h3>API Endpoints (via CGI)</h3>
+        <p>The demo uses a Python CGI script at <code>/cgi-bin/cookies-api.py</code> that handles:</p>
+        <ul>
+            <li>Setting cookies with various attributes</li>
+            <li>Creating and managing sessions</li>
+            <li>Demonstrating security features</li>
+            <li>Cookie cleanup operations</li>
+        </ul>
+
+        <div class="note warning">
+            <h3>⚠️ Current Limitations</h3>
+            <p><strong>CGI Header Forwarding:</strong> The current WebServ implementation may not fully forward 
+            custom CGI headers like Set-Cookie to the client. This is a known limitation that could be improved 
+            in future versions.</p>
+            
+            <p><strong>Workaround:</strong> The cookie functionality itself is fully implemented in the server code. 
+            The CGI demo serves to show the API structure and server-side processing, but cookies would be 
+            properly set when integrated directly with the HTTP processors.</p>
+        </div>
+
+        <h2>🧪 Testing Your Implementation</h2>
+        
+        <h3>Manual Testing</h3>
+        <p>You can test the cookie functionality using curl:</p>
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; margin: 10px 0;">
+# Test setting a cookie<br>
+curl -X POST -d "action=set_cookie&name=test&value=hello" http://localhost:8080/cgi-bin/cookies-api.py<br><br>
+
+# Test with cookie in request<br>
+curl -H "Cookie: test=hello; user=john" http://localhost:8080/cgi-bin/cookies-api.py?action=get_session
+        </div>
+
+        <h3>Browser Testing</h3>
+        <p>Use the visual demo at <a href="/cookies/">/cookies/</a> to:</p>
+        <ul>
+            <li>Set cookies with different attributes</li>
+            <li>Monitor cookie changes in real-time</li>
+            <li>Test session management</li>
+            <li>Verify security features</li>
+        </ul>
+
+        <div class="note success">
+            <h3>🎯 Key Features Demonstrated</h3>
+            <ul>
+                <li><strong>Multiple Cookie Support:</strong> Server can set multiple cookies in one response</li>
+                <li><strong>Attribute Handling:</strong> Max-Age, Path, Secure, HttpOnly all working</li>
+                <li><strong>Case-Insensitive Headers:</strong> Cookie header parsing handles case variations</li>
+                <li><strong>Session Integration:</strong> Cookie-based session management with cleanup</li>
+                <li><strong>Security Best Practices:</strong> HttpOnly defaults, secure flags</li>
+            </ul>
+        </div>
+
+        <h2>📚 Additional Resources</h2>
+        <ul>
+            <li><a href="/">Main WebServ Demo</a></li>
+            <li><a href="/demo/">Static File Demo</a></li>
+            <li><a href="/cgi-bin/hello.py">CGI Test Script</a></li>
+            <li><a href="/upload/">File Upload Demo</a></li>
+        </ul>
+        
+        <hr>
+        <p><em>This demo showcases the cookie implementation in the WebServ HTTP server project.</em></p>
+    </div>
+</body>
+</html>
